@@ -1,5 +1,7 @@
 package frc.robot;
 
+import com.ctre.phoenix6.CANBus;
+
 public final class Constants {
 
     public static final boolean kUseBaseRefreshManager = true;
@@ -12,7 +14,11 @@ public final class Constants {
     }
 
     public static final class Ports {
-        public static final int leftMotorPort = 1;
-        public static final int rightMotorPort = 2;
+        public static final int leftMotorPort = 14;
+        public static final int rightMotorPort = 15;
+    }
+
+    public static final class Bus {
+        public static final CANBus kDriveCanivore = new CANBus("rio");
     }
 }

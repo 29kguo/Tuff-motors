@@ -28,7 +28,7 @@ public class RobotContainer {
   }
 
   private void configureSubsystems() {
-    m_motorsIO = new MotorsIOKraken(Constants.Ports.leftMotorPort, Constants.Ports.rightMotorPort);
+    m_motorsIO = new MotorsIOKraken(Constants.Ports.leftMotorPort, Constants.Ports.rightMotorPort, Constants.Bus.kDriveCanivore);
   }
 
   private void configureBindings() {
@@ -37,7 +37,7 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  m_motorsIO.setLeftVelocity(20);
+                  m_motorsIO.setLeftVelocity(2);
                 }));
 
     m_controller
@@ -45,7 +45,7 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  m_motorsIO.setRightVelocity( 20);
+                  m_motorsIO.setRightVelocity( 2);
                 }));
 
     m_controller
@@ -53,7 +53,7 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  m_motorsIO.setLeftVelocity(-20);
+                  m_motorsIO.setLeftVelocity(-2);
                 }));
 
     m_controller
@@ -61,7 +61,7 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  m_motorsIO.setRightVelocity(-20);
+                  m_motorsIO.setRightVelocity(-2);
                 }));
 
     m_controller

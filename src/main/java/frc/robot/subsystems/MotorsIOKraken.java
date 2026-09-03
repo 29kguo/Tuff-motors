@@ -4,6 +4,7 @@ import static edu.wpi.first.units.Units.RotationsPerSecond;
 import static edu.wpi.first.units.Units.Volts;
 
 import com.ctre.phoenix6.BaseStatusSignal;
+import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -42,9 +43,9 @@ public class MotorsIOKraken implements MotorsIO {
   // private StatusSignal<Current> m_leftStatorCurrent;
   // private StatusSignal<Current> m_rightStatorCurrent;
 
-  public MotorsIOKraken(int left, int right) {
-    m_leftMotor = new TalonFX(left);
-    m_rightMotor = new TalonFX(right);
+  public MotorsIOKraken(int left, int right, CANBus bus) {
+    m_leftMotor = new TalonFX(left, bus);
+    m_rightMotor = new TalonFX(right, bus);
 
     var currentLimits = new CurrentLimitsConfigs()
         .withSupplyCurrentLimitEnable(true)
