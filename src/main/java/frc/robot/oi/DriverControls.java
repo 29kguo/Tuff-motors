@@ -13,4 +13,8 @@ public interface DriverControls {
   public Trigger rightBackwards();
 
   public Trigger stop();
+
+  public Trigger setLeftPosition();
+
+  public Trigger setRightPosition();
 }

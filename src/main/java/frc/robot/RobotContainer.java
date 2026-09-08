@@ -8,14 +8,16 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 
 import frc.robot.oi.DriverControlsPS5;
-import frc.robot.subsystems.MotorsIO;
-import frc.robot.subsystems.MotorsIOKraken;
-
+import frc.robot.subsystems.MotorsA.MotorsAIO;
+import frc.robot.subsystems.MotorsA.MotorsAIOKraken;
+import frc.robot.subsystems.MotorsB.MotorsBIO;
+import frc.robot.subsystems.MotorsB.MotorsBIOKraken;
 
 public class RobotContainer {
   private static DriverControlsPS5 m_controller;
 
-  private static MotorsIO m_motorsIO;
+  private static MotorsAIO m_motorsAIO;
+  private static MotorsBIO m_motorsBIO;
 
   public RobotContainer() {
     configureControllers();
@@ -28,7 +30,8 @@ public class RobotContainer {
   }
 
   private void configureSubsystems() {
-    m_motorsIO = new MotorsIOKraken(Constants.Ports.leftMotorPort, Constants.Ports.rightMotorPort, Constants.Bus.kDriveCanivore);
+    m_motorsAIO = new MotorsAIOKraken(Constants.Ports.leftMotorPort, Constants.Bus.kDriveCanivore);
+    m_motorsBIO = new MotorsBIOKraken(Constants.Ports.rightMotorPort, Constants.Bus.kDriveCanivore);
   }
 
   private void configureBindings() {
@@ -37,7 +40,7 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  m_motorsIO.setLeftVelocity(2);
+                  m_motorsAIO.setLeftVelocity(2);
                 }));
 
     m_controller
@@ -45,7 +48,7 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  m_motorsIO.setRightVelocity( 2);
+                  m_motorsBIO.setRightVelocity(2);
                 }));
 
     m_controller
@@ -53,7 +56,7 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  m_motorsIO.setLeftVelocity(-2);
+                  m_motorsAIO.setLeftVelocity(-2);
                 }));
 
     m_controller
@@ -61,20 +64,31 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  m_motorsIO.setRightVelocity(-2);
+                  m_motorsBIO.setRightVelocity(-2);
                 }));
 
     m_controller
-                .stop().onTrue(
-                  Commands.runOnce(
-                    () -> {
-                      m_motorsIO.setLeftVelocity(0);
-                      m_motorsIO.setRightVelocity(0);
-                    }
-                  )
-                );
-  }
+        .stop().onTrue(
+            Commands.runOnce(
+                () -> {
+                  m_motorsAIO.setLeftVelocity(0);
+                  m_motorsBIO.setRightVelocity(0);
+                }));
 
+    m_controller
+        .setLeftPosition().onTrue(
+            Commands.runOnce(
+                () -> {
+                  m_motorsAIO.setPositionFinal(Constants.Position.leftPosition);
+                }));
+
+    m_controller
+        .setRightPosition().onTrue(
+            Commands.runOnce(
+                () -> {
+                  m_motorsBIO.setPositionFinal(Constants.Position.rightPosition);
+                }));
+  }
 
   public Command getAutonomousCommand() {
     return Commands.print("No autonomous command configured");

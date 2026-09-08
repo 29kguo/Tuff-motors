@@ -34,4 +34,14 @@ public class DriverControlsPS5 implements DriverControls {
     public Trigger stop() {
         return m_controller.cross();
     }
+
+    @Override
+    public Trigger setLeftPosition() {
+        return m_controller.square();
+    }
+
+    @Override
+    public Trigger setRightPosition() {
+        return m_controller.circle();
+    }
 }

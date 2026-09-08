@@ -1,37 +1,34 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.MotorsA;
 
 import org.littletonrobotics.junction.AutoLog;
 
-public interface MotorsIO {
+public interface MotorsAIO {
   @AutoLog
   public static class motorsInputs {
     public boolean leftConnected;
-    public boolean rightConnected;
 
     public double leftVelocityRPS;
-    public double rightVelocityRPS;
 
     // public double leftStatorCurrent;
-    // public double rightStatorCurrent;
 
     // public double leftSupplyCurrent;
-    // public double rightSupplyCurrent;
 
     public double leftVoltage;
-    public double rightVoltage;
+
 
     public double leftCurrentLimit;
-    public double rightCurrentLimit;
+
+    public int leftPosition;
   }
 
   public void updateInputs(motorsInputs inputs);
 
   public void setLeftVelocity(double leftVelocityRPS);
 
-  public void setRightVelocity(double rightVelocityRPS);
-
   public void setVoltage(double volts);
 
   public void setCurrentLimits(double supplyLimit);
+
+  public void setPositionFinal(int leftPosition);
 
 }
