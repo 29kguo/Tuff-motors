@@ -17,7 +17,7 @@ public interface MotorsBIO {
 
     public double rightCurrentLimit;
 
-    public int rightPosition;
+    public double rightAngle;
 
   }
 

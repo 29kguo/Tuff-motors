@@ -15,10 +15,9 @@ public interface MotorsAIO {
 
     public double leftVoltage;
 
-
     public double leftCurrentLimit;
 
-    public int leftPosition;
+    public double leftAngle;
   }
 
   public void updateInputs(motorsInputs inputs);

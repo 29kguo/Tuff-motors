@@ -67,13 +67,13 @@ public class RobotContainer {
                   m_motorsBIO.setRightVelocity(-2);
                 }));
 
-    m_controller
-        .stop().onTrue(
-            Commands.runOnce(
-                () -> {
-                  m_motorsAIO.setLeftVelocity(0);
-                  m_motorsBIO.setRightVelocity(0);
-                }));
+    // m_controller
+    //     .stop().onTrue(
+    //         Commands.runOnce(
+    //             () -> {
+    //               m_motorsAIO.setLeftVelocity(0);
+    //               m_motorsBIO.setRightVelocity(0);
+    //             }));
 
     m_controller
         .setLeftPosition().onTrue(
