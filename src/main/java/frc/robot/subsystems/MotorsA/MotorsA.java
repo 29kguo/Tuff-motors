@@ -11,7 +11,7 @@ import com.google.flatbuffers.Constants;
 
 public class MotorsA extends SubsystemBase{
     private MotorsAIO m_motorA;
-    private MotorsInputsAutologged m_motorsAInputs;
+    private MotorsInputsAutoLogged m_motorsAInputs;
     private Rotation2d m_desiredPosition = new Rotation2d();
 
     public enum MotorAState{
@@ -21,7 +21,7 @@ public class MotorsA extends SubsystemBase{
     }
       public MotorsA(MotorsAIO motorA) {
         m_motorA = motorA;
-        m_motorsAInputs = new MotorsInputsAutologged();
+        m_motorsAInputs = new MotorsInputsAutoLogged();
 
         HashMap<MotorAState, Runnable> hash = new HashMap<>();
     hash.put(MotorAState.kIdle, this::idlePeriodic);
