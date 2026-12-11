@@ -49,7 +49,7 @@ public class MotorsAIOKraken implements MotorsAIO {
   }
 
   @Override
-  public void updateInputs(motorsInputs inputs) {
+  public void updateInputs(MotorsInputs inputs) {
     if (!Constants.kUseBaseRefreshManager) {
       BaseStatusSignal.refreshAll(
           m_leftVoltage,

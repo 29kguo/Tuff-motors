@@ -49,7 +49,7 @@ public class MotorsBIOKraken implements MotorsBIO {
   }
 
   @Override
-  public void updateInputs(motorsInputs inputs) {
+  public void updateInputs(motorsBInputs inputs) {
     if (!Constants.kUseBaseRefreshManager) {
       BaseStatusSignal.refreshAll(
           m_rightVoltage,

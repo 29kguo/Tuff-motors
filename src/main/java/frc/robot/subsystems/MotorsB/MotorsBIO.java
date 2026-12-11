@@ -4,7 +4,7 @@ import org.littletonrobotics.junction.AutoLog;
 
 public interface MotorsBIO {
   @AutoLog
-  public static class motorsInputs {
+  public static class motorsBInputs {
     public boolean rightConnected;
 
     public double rightVelocityRPS;
@@ -21,7 +21,7 @@ public interface MotorsBIO {
 
   }
 
-  public void updateInputs(motorsInputs inputs);
+  public void updateInputs(motorsBInputs inputs);
 
   public void setRightVelocity(double rightVelocityRPS);
 
